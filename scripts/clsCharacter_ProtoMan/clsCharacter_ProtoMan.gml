@@ -8,7 +8,7 @@ function Character_ProtoMan() : Character() constructor {
 	#region Variables
 	
 	name = "Proto Man";
-	entityObject = objProtoMan;
+	entityObject = objPlayerProtoMan;
 	
 	entityProps.walkSpeed = 1.375;
 	entityProps.brakeFrames = 13;

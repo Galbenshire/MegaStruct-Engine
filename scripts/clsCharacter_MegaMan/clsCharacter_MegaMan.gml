@@ -8,7 +8,7 @@ function Character_MegaMan() : Character() constructor {
 	#region Variables
 	
 	name = "Mega Man";
-	entityObject = objMegaMan;
+	entityObject = objPlayerMegaMan;
 	
 	playerColours[PalettePlayer.primary] = $EC7000;
 	playerColours[PalettePlayer.secondary] = $F8B838;

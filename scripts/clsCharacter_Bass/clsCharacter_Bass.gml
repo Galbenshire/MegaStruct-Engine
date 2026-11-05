@@ -8,7 +8,7 @@ function Character_Bass() : Character() constructor {
 	#region Variables
 	
 	name = "Bass";
-	entityObject = objBass;
+	entityObject = objPlayerBass;
 	
 	entityProps.jumpSpeed = 4.89453125;
 	entityProps.minJumpThreshold = 1;

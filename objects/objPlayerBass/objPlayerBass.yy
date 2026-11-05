@@ -1,9 +1,9 @@
 {
   "$GMObject":"",
-  "%Name":"objBass",
+  "%Name":"objPlayerBass",
   "eventList":[],
   "managed":true,
-  "name":"objBass",
+  "name":"objPlayerBass",
   "overriddenProperties":[
     {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"prtPlayer","path":"objects/prtPlayer/prtPlayer.yy",},"propertyId":{"name":"maskSlide","path":"objects/prtPlayer/prtPlayer.yy",},"resource":{"name":"mskPlayer","path":"sprites/mskPlayer/mskPlayer.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"mskPlayer",},
     {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"prtPlayer","path":"objects/prtPlayer/prtPlayer.yy",},"propertyId":{"name":"maskSlideExtended","path":"objects/prtPlayer/prtPlayer.yy",},"resource":{"name":"mskPlayer","path":"sprites/mskPlayer/mskPlayer.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"mskPlayer",},
