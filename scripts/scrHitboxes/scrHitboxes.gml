@@ -42,6 +42,27 @@ function hitbox_create_simple(_xOffset, _yOffset, _width, _height, _hitmask = Hi
     return _hitbox;
 }
 
+/// @func hitbox_create_sprite(x_offset, y_offset, sprite, hitmask, owner)
+/// @desc Helper function for creating a simple rectangular hitbox
+///
+/// @param {number}  x_offset  horizontal offset of the hitbox, relative to the owner's xscale
+/// @param {number}  y_offset  vertical offset of the hitbox, relative to the owner's yscale
+/// @param {sprite}  sprite  sprite to use as the mask for the hitbox
+/// @param {int}  [hitmask]  defines if the hitbox can take/deal damage and/or block. Defaults to dealing damage.
+/// @param {prtEntity}  [scope]  The entity this hitbox will be tied to. Defaults to the calling instance.
+///
+/// @returns {objSpriteHitbox}  The newly created hitbox
+function hitbox_create_sprite(_xOffset, _yOffset, _sprite, _hitmask = HitMask.TAKE_DAMAGE, _owner = self) {
+	var _hitbox = instance_create_depth(_owner.x, _owner.y, _owner.depth - 1, objSpriteHitbox, {
+		sprite_index: _sprite,
+        owner: _owner,
+        offsetX: _xOffset,
+        offsetY: _yOffset
+    });
+    _hitbox.hitmask = _hitmask;
+    return _hitbox;
+}
+
 /// @func hitbox_has_hitmask_flag(flag, scope)
 /// @desc Checks if a hitbox has the specified flag set in its hitmask
 ///       Their owner's master hitmask will also be checked

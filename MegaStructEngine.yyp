@@ -255,6 +255,7 @@
     {"id":{"name":"objSolidOneWay","path":"objects/objSolidOneWay/objSolidOneWay.yy",},},
     {"id":{"name":"objSplash","path":"objects/objSplash/objSplash.yy",},},
     {"id":{"name":"objSpringHead","path":"objects/objSpringHead/objSpringHead.yy",},},
+    {"id":{"name":"objSpriteHitbox","path":"objects/objSpriteHitbox/objSpriteHitbox.yy",},},
     {"id":{"name":"objSpriteLayerAnimator","path":"objects/objSpriteLayerAnimator/objSpriteLayerAnimator.yy",},},
     {"id":{"name":"objStandSolid","path":"objects/objStandSolid/objStandSolid.yy",},},
     {"id":{"name":"objSuperCutterSpawner","path":"objects/objSuperCutterSpawner/objSuperCutterSpawner.yy",},},
