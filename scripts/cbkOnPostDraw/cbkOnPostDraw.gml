@@ -14,8 +14,6 @@
 ///
 /// @returns {bool}  If the entity should be rendered (true) or not (false)
 function cbkOnPostDraw_base() {
-    gpu_pop_state();
-    
     if (entity_appears_frozen()) {
         if (frozenColour >= 0) {
             gpu_set_blendmode(bm_add);

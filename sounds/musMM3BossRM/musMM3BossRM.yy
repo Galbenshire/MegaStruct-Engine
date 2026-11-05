@@ -7,11 +7,11 @@
   },
   "bitDepth":1,
   "channelFormat":0,
-  "compression":0,
+  "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
   "duration":32.2571,
-  "exportDir":"",
+  "exportDir":"Music",
   "name":"musMM3BossRM",
   "parent":{
     "name":"MM3",

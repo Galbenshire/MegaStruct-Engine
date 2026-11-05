@@ -53,9 +53,11 @@ function cbkOnSpawn_player() {
         show_debug_message($"Player Spawn ({x}, {y})");
     
     healthpoints = healthpointsStart;
-    self.refresh_palette();
+    hudElement.healthpoints = healthpoints;
+    
     self.reset_all_properties();
-    weapon.on_equip(self);
+    self.equip_weapon(weapon);
+    self.refresh_palette();
     
     ground = gravEnabled;
     entity_check_ground(1, false);

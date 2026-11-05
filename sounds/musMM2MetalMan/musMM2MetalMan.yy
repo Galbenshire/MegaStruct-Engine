@@ -10,8 +10,8 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":38.350067,
-  "exportDir":"",
+  "duration":38.33991,
+  "exportDir":"Music",
   "name":"musMM2MetalMan",
   "parent":{
     "name":"MM2",

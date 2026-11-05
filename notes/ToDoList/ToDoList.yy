@@ -3,8 +3,8 @@
   "%Name":"ToDoList",
   "name":"ToDoList",
   "parent":{
-    "name":"Notes",
-    "path":"folders/Notes.yy",
+    "name":"Brainstorming",
+    "path":"folders/Notes/Brainstorming.yy",
   },
   "resourceType":"GMNotes",
   "resourceVersion":"2.0",

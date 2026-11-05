@@ -1,3 +1,5 @@
+The following signals are present by default in the engine:
+
 ==== BOSS RELATED ====
 
 === SIGNAL_BOSS_FIGHTSTART () ===

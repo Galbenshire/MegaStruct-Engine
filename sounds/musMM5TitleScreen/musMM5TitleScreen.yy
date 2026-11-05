@@ -11,7 +11,7 @@
   "compressionQuality":4,
   "conversionMode":0,
   "duration":24.00288,
-  "exportDir":"",
+  "exportDir":"Music",
   "name":"musMM5TitleScreen",
   "parent":{
     "name":"MM5",

@@ -2,10 +2,8 @@
 
 - Rework entity respawning
     -- Custom spawn conditions (e.g. only appear if the camera is moving right)
-- Music
 - Velocity-altering gimmicks
     -- MM6 Springs
-    -- Wind
     -- etc.
 - Save File System
 - Lives System

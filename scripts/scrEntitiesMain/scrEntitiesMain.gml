@@ -184,8 +184,10 @@ function entity_death_explosion(_dropItem, _scope = self) {
 /// @desc Draws the given entity as the specified location
 function entity_draw(_x, _y, _scope = self) {
 	with (_scope) {
+		gpu_push_state();
+		
 		if (!onPreDraw()) {
-			gpu_pop_state(); // We called `gpu_push_state` in the preDraw
+			gpu_pop_state();
 			return;
 		}
 		
@@ -195,6 +197,7 @@ function entity_draw(_x, _y, _scope = self) {
 		y = _y;
 		
 		onDraw();
+		gpu_pop_state();
 		onPostDraw();
 		
 		x = _cachedX;

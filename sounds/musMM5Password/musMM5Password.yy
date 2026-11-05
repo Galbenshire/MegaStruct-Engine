@@ -10,8 +10,8 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":11.101769,
-  "exportDir":"",
+  "duration":11.1017685,
+  "exportDir":"Music",
   "name":"musMM5Password",
   "parent":{
     "name":"MM5",

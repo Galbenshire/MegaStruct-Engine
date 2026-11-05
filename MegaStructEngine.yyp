@@ -105,6 +105,7 @@
     {"$GMFolder":"","%Name":"MM3","folderPath":"folders/Music/MM3.yy","name":"MM3","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"MM5","folderPath":"folders/Music/MM5.yy","name":"MM5","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Notes","folderPath":"folders/Notes.yy","name":"Notes","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Brainstorming","folderPath":"folders/Notes/Brainstorming.yy","name":"Brainstorming","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"_Templates","folderPath":"folders/Rooms/_Templates.yy","name":"_Templates","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Levels","folderPath":"folders/Rooms/Levels.yy","name":"Levels","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -148,6 +149,7 @@
   "name":"MegaStructEngine",
   "resources":[
     {"id":{"name":"DebugKeys","path":"notes/DebugKeys/DebugKeys.yy",},},
+    {"id":{"name":"DepthTable","path":"notes/DepthTable/DepthTable.yy",},},
     {"id":{"name":"SignalList","path":"notes/SignalList/SignalList.yy",},},
     {"id":{"name":"ToDoList","path":"notes/ToDoList/ToDoList.yy",},},
     {"id":{"name":"VariableList_prtEntity","path":"notes/VariableList_prtEntity/VariableList_prtEntity.yy",},},

@@ -11,7 +11,7 @@
   "compressionQuality":4,
   "conversionMode":0,
   "duration":10.096236,
-  "exportDir":"",
+  "exportDir":"Music",
   "name":"musMM1BossRM",
   "parent":{
     "name":"MM1",

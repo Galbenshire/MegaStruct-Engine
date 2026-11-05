@@ -14,8 +14,6 @@
 ///
 /// @returns {bool}  If the entity should be rendered (true) or not (false)
 function cbkOnPreDraw_base() {
-    gpu_push_state();
-    
     // Handle i-Frames
     var _iFrameCounter = (iFrames >> 1) & 3;
     switch (iFrameFlashStyle) {

@@ -641,17 +641,18 @@ function Subsystem_Level() : Subsystem() constructor {
 			}
 		}
 		
-		global.player.set_body(spawn_player_entity(_spawnX, _spawnY, LAYER_ENTITY, global.player.characterID));
-		with (global.player.body) {
-			image_xscale = _spawnDir;
-			hudElement.healthpoints = healthpoints;
-			teleportInType = _spawnAnim;
+		with (instance_create_layer(_spawnX, _spawnY, LAYER_ENTITY, character_object_from_id(global.player.characterID))) {
+			global.player.set_body(id);
+			array_push(other.spawnedPlayers, id);
 			
 			self.generate_weapons();
-			self.equip_weapon(0);
-			self.refresh_palette();
 			
-			array_push(other.spawnedPlayers, id);
+			image_xscale = _spawnDir;
+			teleportInType = _spawnAnim;
+			weapon = weaponList[0];
+			
+			lifeState = LifeState.ALIVE;
+			onSpawn();
 		}
 		
 		system.camera.autoPosition = true;

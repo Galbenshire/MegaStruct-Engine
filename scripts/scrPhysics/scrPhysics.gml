@@ -120,12 +120,13 @@ function distance_to_collidable_x(_collidable, _direction, _scope = self) {
     
     if (_collidable.solidType == SolidType.SLOPE) {
 		// Slopes are treated differently
-		// But only if the entity is not approaching the flat end
-		if (sign(_direction) != sign(_collidable.image_xscale)) {
+		if (sign(_direction) != sign(_collidable.image_xscale)) { // Sloped End
             var _slopeX = slope_x_at(_collidable, bbox_vertical(-_collidable.image_yscale, _scope)),
                 _startX = slope_is_steep(_collidable, _scope) ? bbox_horizontal(-_collidable.image_xscale, _scope) : bbox_x_center(_scope);
             return _slopeX - _startX;
         }
+        
+        return bbox_horizontal(-_direction, _collidable) - bbox_x_center(_scope); // Flat End
     } else if (_collidable.solidType == SolidType.SLOPE_SOLID) {
 		// For Slope Solids, it depends on if the side is exposed (has no slope)
 		var _exposed = _direction >= 0 ? _collidable.exposedLeft : _collidable.exposedRight;

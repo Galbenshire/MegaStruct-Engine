@@ -11,7 +11,7 @@
   "compressionQuality":4,
   "conversionMode":0,
   "duration":41.540543,
-  "exportDir":"",
+  "exportDir":"Music",
   "name":"musMM1CutMan",
   "parent":{
     "name":"MM1",

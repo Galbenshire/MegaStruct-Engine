@@ -56,7 +56,7 @@ function entity_check_ground(_range, _snapToSlopes = true, _testOnly = false) {
 		if (abs(_distanceToCollidable) > abs(_distanceToMove)) { // Further down than what we have so far?
 			if (_collidable.solidType != SolidType.SLOPE)
 				continue;
-			if (!_snapToSlopes || slope_is_steep(_collidable))
+			if (!_snapToSlopes || slope_is_steep(_collidable) || sign(_directionToMove) == sign(_collidable.image_yscale))
 				continue;
 		}
 		

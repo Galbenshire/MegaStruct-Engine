@@ -11,7 +11,7 @@
   "compressionQuality":4,
   "conversionMode":0,
   "duration":55.39027,
-  "exportDir":"",
+  "exportDir":"Music",
   "name":"musMM3GeminiMan",
   "parent":{
     "name":"MM3",
