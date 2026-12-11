@@ -4,6 +4,9 @@ event_inherited();
 
 mask_index = maskNormal;
 
+// Physics
+player_init_physics(); /// @implements
+
 // Character Specs (i.e. details about the playable character represented by this object)
 characterSpecs = character_create_from_id(characterID); /// @is {Character}
 assert(!is_undefined(characterSpecs), $"Invalid characterID provided for {object_get_name(object_index)} (ID: {characterID})");
@@ -39,6 +42,7 @@ midairJumps = 0;
 // Sliding
 slideMaskHeightDelta = abs(sprite_get_bbox_height(maskNormal) - sprite_get_bbox_height(maskSlide)); /// @is {number}
 slideBoostActive = false;
+slideBufferTimer = 0;
 
 // Climbing
 jumpedOffLadder = false;

@@ -40,7 +40,7 @@ stateMachine.add_state("StandardGround", {
 	},
 	resume: function(_prevState) /*=>*/ { stateMachine.set_substate(0); },
 	tick: function(_substate, _timer) {
-		if (self.check_input_jump() && !self.check_input_down_jump_slide()) {
+		if (self.check_input_jump()) {
 			stateMachine.change_state("Jump");
 			return;
 		}
@@ -144,10 +144,7 @@ stateMachine.add_state("StandardAir", {
 		var _relativeYSpeed = yspeed * gravDir;
 		animator.play((_relativeYSpeed >= 0) ? "fall" : "jump");
 		
-		var _canJump = self.is_input_pressed(InputActions.JUMP)
-			&& (coyoteTimer > 0 || midairJumps < maxMidairJumps)
-			&& !self.is_action_locked(PlayerAction.JUMP);
-		if (_canJump) {
+		if (self.check_input_jump(true, true) && (coyoteTimer > 0 || midairJumps < maxMidairJumps)) {
 			stateMachine.change_state("Jump", { isMidairJump: coyoteTimer <= 0 });
 			return;
 		}
@@ -213,6 +210,7 @@ stateMachine.add_state("Slide", {
 	enter: function(_prevState) {
 		mask_index = maskSlide;
 		isSliding = true;
+		slideBufferTimer = 0;
 		slideLock.activate();
 		if (!isCharging)
 			slideLock.add_actions(PlayerAction.CHARGE);
@@ -254,12 +252,10 @@ stateMachine.add_state("Slide", {
 		}
 		
 		var _freeSpaceAbove = !test_move_y(-slideMaskHeightDelta * gravDir);
-		if (_freeSpaceAbove && ground && self.is_input_pressed(InputActions.JUMP)) {
-			if (!self.is_action_locked(PlayerAction.JUMP) && !self.check_input_down_jump_slide()) {
-				slideBoostActive = slideBoostEnabled;
-				stateMachine.change_state("Jump");
-				return;
-			}
+		if (_freeSpaceAbove && ground && self.check_input_jump(true)) {
+			slideBoostActive = slideBoostEnabled;
+			stateMachine.change_state("Jump");
+			return;
 		}
 		
 		var _freeSpaceBelow = !ground && !test_move_y(slideMaskHeightDelta * gravDir);

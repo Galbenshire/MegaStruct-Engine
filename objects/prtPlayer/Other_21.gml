@@ -4,36 +4,57 @@
 
 	#region Checking Inputs
 	
-	/// -- check_input_down_jump_slide(ignore_lock)
-	/// Helper function for if the player is trying to perform a slide by jumping while holding down.
-	/// It will check if the player is in a state where they are able to do so.
-	///
-	/// @param {bool}  [ignore_lock]  If true, the function ignores whether or not the act of sliding is locked.
-	///		Defaults to false.
-	///
-	/// @returns {bool}  Whether the player can down+jump to slide (true), or not (false)
-	function check_input_down_jump_slide(_ignoreLock = false) {
-		if (!player_is_user_controlled(self))
-			return false;
-		if (!_ignoreLock && self.is_action_locked(PlayerAction.SLIDE))
-			return false;
-		return yDir == gravDir && self.is_input_pressed(InputActions.JUMP) && options_data().downJumpSlide;
-	}
-	
-	/// -- check_input_jump(ignore_lock)
+	/// -- check_input_jump(ignore_buffer, ignore_down_jump_slide, ignore_lock)
 	/// Helper function for if the player is trying to perform a jump action.
 	/// It will check if the player is in a state where they are able to do so.
 	///
+	/// @param {bool}  [ignore_buffer]  If true, the buffer for holding down jump is ignored
+	///		Defaults to false.
+	/// @param {bool}  [ignore_down_jump_slide]  If true, the "DOWN+JUMP" slide option is ignored.
+	///		Defaults to false.
 	/// @param {bool}  [ignore_lock]  If true, the function ignores whether or not the act of jumping is locked.
 	///		Defaults to false.
 	///
 	/// @returns {bool}  Whether the player can jump (true), or not (false)
-	function check_input_jump(_ignoreLock = false) {
+	function check_input_jump(_ignoreBuffer = false, _ignoreDownJumpSlide = false, _ignoreLock = false) {
 		if (!_ignoreLock && self.is_action_locked(PlayerAction.JUMP))
 			return false;
-		if (self.is_input_pressed(InputActions.JUMP))
-			return true;
-		return jumpBufferTimer > 0 && self.is_input_held(InputActions.JUMP);
+		
+		// Ignore the "DOWN+JUMP" option if not enabled (or this is a CPU)
+		_ignoreDownJumpSlide |= !player_is_user_controlled(self) || !options_data().downJumpSlide;
+		if (!_ignoreDownJumpSlide && yDir == gravDir)
+			return false;
+		
+		return (!_ignoreBuffer && jumpBufferTimer > 0)
+			? self.is_input_held(InputActions.JUMP)
+			: self.is_input_pressed(InputActions.JUMP);
+	}
+	
+	/// -- check_input_slide(ignore_buffer, ignore_down_jump_slide, ignore_lock)
+	/// Helper function for if the player is trying to perform a slide action.
+	///
+	/// @param {bool}  [ignore_buffer]  If true, the buffer for holding down slide is ignored
+	///		Defaults to false.
+	/// @param {bool}  [ignore_down_jump_slide]  If true, the "DOWN+JUMP" slide option is ignored.
+	///		Defaults to false.
+	/// @param {bool}  [ignore_lock]  If true, the function ignores whether or not the act of sliding is locked.
+	///		Defaults to false.
+	///
+	/// @returns {bool}  Whether the player can slide (true), or not (false)
+	function check_input_slide(_ignoreBuffer = false, _ignoreDownJumpSlide = false, _ignoreLock = false) {
+		if (!_ignoreLock && self.is_action_locked(PlayerAction.SLIDE))
+			return false;
+		
+		// Ignore the "DOWN+JUMP" option if not enabled (or this is a CPU)
+		_ignoreDownJumpSlide |= !player_is_user_controlled(self) || !options_data().downJumpSlide;
+		
+		var _bufferActive = !_ignoreBuffer && slideBufferTimer > 0,
+			_result = _bufferActive ? self.is_input_held(InputActions.SLIDE) : self.is_input_pressed(InputActions.SLIDE);
+		if (!_result && !_ignoreDownJumpSlide && yDir == gravDir) {
+			_result = _bufferActive ? self.is_input_held(InputActions.JUMP) : self.is_input_pressed(InputActions.JUMP);
+		}
+		
+		return _result;
 	}
 	
 	/// -- check_input_shoot(auto_fire, ignore_lock)
@@ -314,9 +335,7 @@
 	///
 	/// @returns {bool}  Whether the player can slide (true), or not (false)
 	function try_sliding() {
-		if (!ground || self.is_action_locked(PlayerAction.SLIDE))
-			return false;
-		if (!self.is_input_pressed(InputActions.SLIDE) && !self.check_input_down_jump_slide(true))
+		if (!ground || !self.check_input_slide())
 			return false;
 		
 		// Check if there's space ahead

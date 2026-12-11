@@ -10,4 +10,9 @@ if (jumpBufferTimer > 0)
 if (self.is_input_pressed(InputActions.JUMP))
 	jumpBufferTimer = JUMP_BUFFER;
 
+if (slideBufferTimer > 0)
+	slideBufferTimer--;
+if (self.check_input_slide(true, false, true))
+	slideBufferTimer = SLIDE_BUFFER;
+
 stateMachine.tick();
