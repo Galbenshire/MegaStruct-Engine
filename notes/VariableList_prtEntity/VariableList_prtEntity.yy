@@ -1,5 +1,5 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"VariableList_prtEntity",
   "name":"VariableList_prtEntity",
   "parent":{
