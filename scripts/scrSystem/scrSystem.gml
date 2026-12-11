@@ -76,35 +76,13 @@ function is_screen_fading() {
 /// @desc Performs a screen fade.
 ///		  Various actions can be performed at set parts of the fade.
 ///
-/// @param {struct}  [config]  Defines various parameters of this screen fade.
-///		The list of applicable parameters are as follows (all optional):
-///		-- REGULAR PARAMS --
-///		- fadeOutDuration: How long to fade out the screen
-///		- fadeHoldDuration: How long to stay on the fade for
-///		- fadeInDuration: How long to fade back into the game screen
-///		- fadeColour: The colour of the fade. Defaults to black.
-///		- fadeStep: Clamp the fade alpha to set intervals. Makes the fade appear more discreet.
-///		- pauseMask: How the fade should react to pausing. Defaults to no effect.
-///		- depthOffset: offets the fade's depth from the "Fader" layer
-///		-- CALLBACKS --
-///		- onFadeOutStart: Code to run at the start of fade out (basically right as the fade is created)
-///		- onFadeOutEnd: Code to run at the end of fade out
-///		- onFadeInStart: Code to run at the start of fade in
-///		- onFadeInEnd: Code to run at the end of fade in, before the fade is destroyed
-/// @param {instance}  [caller]  The instance to bind the callbacks to. Defaults to the calling instance.
+/// @param {instance}  [caller]  The instance creating the fade. Defaults to the calling instance.
 ///
 /// @returns {objScreenFade}  The screen fade
-function screen_fade(_config = {}, _caller = self) {
-	if (struct_exists(_config, "onFadeOutStart"))
-		_config.onFadeOutStart = method(_caller, _config.onFadeOutStart);
-	if (struct_exists(_config, "onFadeOutEnd"))
-		_config.onFadeOutEnd = method(_caller, _config.onFadeOutEnd);
-	if (struct_exists(_config, "onFadeInStart"))
-		_config.onFadeInStart = method(_caller, _config.onFadeInStart);
-	if (struct_exists(_config, "onFadeInEnd"))
-		_config.onFadeInEnd = method(_caller, _config.onFadeInEnd);
-	
-	instance_create_layer(0, 0, LAYER_FADER, objScreenFade, _config);
+function screen_fade(_caller = self) {
+	var _screenFade = instance_create_layer(0, 0, LAYER_FADER, objScreenFade);
+	_screenFade.owner = _caller;
+	return _screenFade;
 }
 
 /// @func queue_pause()

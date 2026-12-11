@@ -43,9 +43,7 @@ optionsSubmenu.neighbourRight = weaponSubmenu;
 optionsSubmenu.neighbourLeft = weaponSubmenu;
 
 // === Screen Fade ===
-screen_fade({
-    onFadeOutStart: function() /*=>*/ { queue_pause(); },
-    onFadeOutEnd: function() /*=>*/ { event_user(1); },
-    fadeOutDuration: 10,
-    fadeInDuration: 10
-});
+screen_fade()
+	.set_fade_timings(10, 3, 10)
+	.set_on_fade_out_start(function(_self) /*=>*/ { queue_pause(); })
+	.set_on_fade_out_end(function(_self) /*=>*/ { event_user_scope(1, _self); })

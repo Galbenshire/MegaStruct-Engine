@@ -19,12 +19,9 @@ function OptionsMenu() : UIFramework_Menu() constructor {
 		if (room == mnuOptions) {
 			go_to_room(mnuTitleScreen);
 		} else {
-			screen_fade({
-				onFadeOutEnd: function() /*=>*/ { instance_destroy(owner); },
-				fadeOutDuration: 10,
-				fadeHoldDuration: 1,
-				fadeInDuration: 10
-			});
+			screen_fade()
+				.set_fade_timings(10, 1, 10)
+				.set_on_fade_out_end(function(_self) /*=>*/ { instance_destroy(_self.owner); });
 		}
     };
 }

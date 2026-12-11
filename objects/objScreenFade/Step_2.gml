@@ -9,7 +9,7 @@ repeat(_gameTicks) {
             phase++;
             fadeAlpha = (fadeOutDuration <= 0);
             if (!is_undefined(onFadeOutStart))
-                onFadeOutStart(self);
+                onFadeOutStart(owner);
             break;
         
         case 0: // Fade out
@@ -19,7 +19,7 @@ repeat(_gameTicks) {
                 phase++;
                 
                 if (!is_undefined(onFadeOutEnd))
-                    onFadeOutEnd(self);
+                    onFadeOutEnd(owner);
             }
             break;
         
@@ -28,7 +28,7 @@ repeat(_gameTicks) {
                 phase++;
                 
                 if (!is_undefined(onFadeInStart))
-                    onFadeInStart(self);
+                    onFadeInStart(owner);
             }
             break;
         
@@ -38,7 +38,7 @@ repeat(_gameTicks) {
                 fadeAlpha = 0;
                 
                 if (!is_undefined(onFadeInEnd))
-                    onFadeInEnd(self);
+                    onFadeInEnd(owner);
                 
                 instance_destroy();
                 exit;

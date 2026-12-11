@@ -4,12 +4,10 @@ function PauseMenu() : UIFramework_Menu() constructor {
 	static close_menu = function() {
 		with (owner) {
             phase = 99;
-            screen_fade({
-                onFadeOutEnd: function(_fader) /*=>*/ { event_user(2); },
-                onFadeInEnd: function(_fader) /*=>*/ { instance_destroy(); },
-				fadeOutDuration: 10,
-				fadeInDuration: 10
-            });
+            screen_fade()
+				.set_fade_timings(10, 3, 10)
+				.set_on_fade_out_end(function(_self) /*=>*/ { event_user_scope(2, _self); })
+				.set_on_fade_in_end(function(_self) /*=>*/ { instance_destroy(_self); });
         }
 	};
 }
@@ -85,12 +83,9 @@ function PauseMenu_Item_Text(_id, _text) : UIFramework_Item(_id) constructor {
 			case "options":
 				with (owner) {
 					phase = 10;
-					screen_fade({
-						onFadeOutEnd: function() /*=>*/ { event_user(3); },
-						fadeOutDuration: 10,
-						fadeHoldDuration: 1,
-						fadeInDuration: 10
-					});
+					screen_fade()
+						.set_fade_timings(10, 1, 10)
+						.set_on_fade_out_end(function(_self) /*=>*/ { event_user_scope(3, _self) });
 				}
 				break;
 			

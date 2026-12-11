@@ -59,14 +59,13 @@ function go_to_room(_room, _instant = false) {
 		return;
 	}
 	
-	screen_fade({
-		persistent: true,
-		nextRoom: _room,
-		onFadeInStart: function(_fader) {
+	screen_fade()
+		.set_param("persistent", true)
+		.set_param("nextRoom", _room)
+		.set_on_fade_in_start(function(_) {
 			global.previousRoom = room;
-			room_goto(_fader.nextRoom);
-		}
-	});
+			room_goto(nextRoom);
+		});
 }
 
 /// @func is_room_level(room)
