@@ -5,6 +5,8 @@
 function ParallaxLayer(_sprite, _imgIndex = 0) constructor {
     #region Variables
     
+    parent = other.id;
+    
     x = 0;
     y = 0;
     
@@ -202,13 +204,15 @@ function ParallaxLayer(_sprite, _imgIndex = 0) constructor {
         return self;
     };
     
-    /// @method draw(view_x, view_y)
+    /// @method draw(view_x, view_y, alpha)
 	/// @desc Draws this parallax layer
 	///
 	/// @param {number}  view_x  The horizontal position of the camera
 	/// @param {number}  view_y  The vertical position of the camera
-    static draw = function(_viewX, _viewY) {
-        if (imgAlpha <= 0)
+	/// @param {number}  alpha  Transparency level to draw at. Scales with this layer's curret alpha value.
+    static draw = function(_viewX, _viewY, _alpha) {
+        _alpha *= imgAlpha;
+        if (_alpha <= 0)
             return;
         
         var _drawX = x - _viewX * (parallaxX - 1),
@@ -217,34 +221,39 @@ function ParallaxLayer(_sprite, _imgIndex = 0) constructor {
         _drawY = floor_to(_drawY, 1/16);
         
         if (wrapX && wrapY && isWholeSprite) {
-            draw_sprite_tiled_ext(sprite, imgIndex, _drawX, _drawY, scaleX, scaleY, imgBlend, imgAlpha);
-            return;
-        }
-        if (!wrapX && !wrapY) {
-            draw_sprite_part_ext(sprite, imgIndex, areaLeft, areaTop, areaWidth, areaHeight, _drawX, _drawY, scaleX, scaleY, imgBlend, imgAlpha);
-            return;
-        }
-        
-        var _segmentWidth = scaleX * areaWidth,
-            _segmentHeight = scaleY * areaHeight;
-        
-        if (wrapX) {
-            var _xDiff = _viewX - _drawX,
-                _xOverflow = (abs(_xDiff) div _segmentWidth) + 1 * (_xDiff < 0);
-            _drawX += _segmentWidth * _xOverflow * sign(_xDiff);
-        }
-        if (wrapY) {
-            var _yDiff = _viewY - _y,
-                _yOverflow = (abs(_yDiff) div _segmentHeight) + 1 * (_yDiff < 0);
-            _drawY += _segmentHeight * _yOverflow * sign(_yDiff);
-        }
-        
-        var i = 0; repeat(widthSegments) {
-            var j = 0; repeat(heightSegments) {
-                draw_sprite_part_ext(sprite, imgIndex, areaLeft, areaTop, areaWidth, areaHeight, _drawX + _segmentWidth * i, _drawY + _segmentHeight * j, scaleX, scaleY, imgBlend, imgAlpha);
-                j++;
-            }
-            i++;
+            draw_sprite_tiled_ext(sprite, imgIndex, _drawX, _drawY, scaleX, scaleY, imgBlend, _alpha);
+        } else if (!wrapX && !wrapY) {
+			if (isWholeSprite)
+				draw_sprite_ext(sprite, imgIndex, _drawX, _drawY, scaleX, scaleY, 0, imgBlend, _alpha);
+			else
+				draw_sprite_part_ext(sprite, imgIndex, areaLeft, areaTop, areaWidth, areaHeight, _drawX, _drawY, scaleX, scaleY, imgBlend, _alpha);
+        } else {
+			var _segmentWidth = scaleX * areaWidth,
+				_segmentHeight = scaleY * areaHeight;
+			
+			if (wrapX) {
+				var _xDiff = _viewX - _drawX,
+					_xOverflow = (abs(_xDiff) div _segmentWidth) + 1 * (_xDiff < 0);
+				_drawX += _segmentWidth * _xOverflow * sign(_xDiff);
+			}
+			if (wrapY) {
+				var _yDiff = _viewY - _drawY,
+					_yOverflow = (abs(_yDiff) div _segmentHeight) + 1 * (_yDiff < 0);
+				_drawY += _segmentHeight * _yOverflow * sign(_yDiff);
+			}
+			
+			var i = 0; repeat(widthSegments) {
+				var j = 0; repeat(heightSegments) {
+					if (isWholeSprite) {
+						draw_sprite_ext(sprite, imgIndex, _drawX + _segmentWidth * i, _drawY + _segmentHeight * j, scaleX, scaleY, 0, imgBlend, _alpha);
+					} else {
+						draw_sprite_part_ext(sprite, imgIndex, areaLeft, areaTop, areaWidth, areaHeight,
+							_drawX + _segmentWidth * i, _drawY + _segmentHeight * j, scaleX, scaleY, imgBlend, _alpha);
+					}
+					j++;
+				}
+				i++;
+			}
         }
     };
     
