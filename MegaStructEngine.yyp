@@ -113,6 +113,7 @@
     {"$GMFolder":"","%Name":"Test Rooms","folderPath":"folders/Rooms/Test Rooms.yy","name":"Test Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Scripts","folderPath":"folders/Scripts.yy","name":"Scripts","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Entities","folderPath":"folders/Scripts/Entities.yy","name":"Entities","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Drawing","folderPath":"folders/Scripts/Drawing.yy","name":"Drawing","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Physics","folderPath":"folders/Scripts/Physics.yy","name":"Physics","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sprites","folderPath":"folders/Scripts/Sprites.yy","name":"Sprites","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"SFX","folderPath":"folders/SFX.yy","name":"SFX","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -144,7 +145,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"MegaStructEngine",
   "resources":[
@@ -371,6 +372,7 @@
     {"id":{"name":"scrCollision","path":"scripts/scrCollision/scrCollision.yy",},},
     {"id":{"name":"scrDebugging","path":"scripts/scrDebugging/scrDebugging.yy",},},
     {"id":{"name":"scrDrawing","path":"scripts/scrDrawing/scrDrawing.yy",},},
+    {"id":{"name":"scrDrawOperations","path":"scripts/scrDrawOperations/scrDrawOperations.yy",},},
     {"id":{"name":"scrEasings","path":"scripts/scrEasings/scrEasings.yy",},},
     {"id":{"name":"scrEntitiesBoolChecks","path":"scripts/scrEntitiesBoolChecks/scrEntitiesBoolChecks.yy",},},
     {"id":{"name":"scrEntitiesMain","path":"scripts/scrEntitiesMain/scrEntitiesMain.yy",},},
