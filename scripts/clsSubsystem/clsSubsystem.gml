@@ -535,21 +535,30 @@ function Subsystem_Input() : Subsystem() constructor {
 		_non_helds = (_prev_held ^ _inputs.held);
 		_inputs.pressed = (_non_helds & _inputs.held);
 		_inputs.released = (_non_helds & _prev_held);
+		
+		if (!global.isUsingKeyboard && keyboard_check_pressed(vk_anykey))
+			global.isUsingKeyboard = true;
+		else if (global.isUsingKeyboard && reader.has_controller_input())
+			global.isUsingKeyboard = false;
     };
     
     static asyncSystem = function() {
         switch (async_load[? "event_type"]) {
             case "gamepad discovered":
-				if (reader.controller == NO_CONTROLLER)
+				if (reader.controller == NO_CONTROLLER) {
                 	reader.controller = async_load[? "pad_index"];
+                	global.isUsingKeyboard = false;
+				}
                 break;
             
             case "gamepad lost":
-                if (reader.controller == async_load[? "pad_index"])
+                if (reader.controller == async_load[? "pad_index"]) {
                     reader.controller = NO_CONTROLLER;
+                    global.isUsingKeyboard = true;
+                }
                 break;
         }
-    }
+    };
 }
 
 /// @func Subsystem_Level()

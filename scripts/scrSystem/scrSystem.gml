@@ -64,6 +64,50 @@ function hitstun_clear(_duration) {
 	global.hitStunTimer = 0;
 }
 
+/// @func input_constant_to_value(constant, correction)
+/// @desc Converts a gamepad_button constant to a number, as obtained when remapping controller input
+///
+/// @param {gamepad_button}  constant  Gamepad constant
+/// @param {bool}  [correction]  Whether the returned value should be corrected for non-Windows platforms (true, default) or not (false)
+///
+/// @returns {int}  The converted input button value, or NOT_FOUND (-1) if nothing was found
+function input_constant_to_value(_const, _correction = true) {
+	var _val = array_get_index(global.inputButtonLookup, _const);
+	
+	if (_val != NOT_FOUND && _correction) {
+		switch (os_type) {
+			case os_gxgames: _val = global.inputButtonConversionGX[_val]; break;
+			case os_linux: _val = global.inputButtonConversionUbuntu[_val]; break;
+		}
+	}
+	
+	return _val;
+}
+
+/// @func input_value_correction(value)
+/// @desc Corrects the given gamepad button value for non-Windows platforms
+///
+/// @param {int}  value  Gamepad button value
+///
+/// @returns {int}  The corrected button value
+function input_value_correction(_val) {
+	switch (os_type) {
+		case os_gxgames: return array_get_index(global.inputButtonConversionGX, _val);
+		case os_linux: return array_get_index(global.inputButtonConversionUbuntu, _val);
+		default: return _val;
+	}
+}
+
+/// @func input_value_to_constant(value)
+/// @desc Converts a button number, as obtained when remapping controller input, to a gamepad constant (e.g. gp_face1)
+///
+/// @param {int}  value  Gamepad button value
+///
+/// @returns {gamepad_button}  The converted input button value, or NOT_FOUND (-1) if nothing was found
+function input_value_to_constant(_val) {
+	return array_at(global.inputButtonLookup, input_value_correction(_val)) ?? NOT_FOUND;
+}
+
 /// @func is_screen_fading()
 /// @desc Checks if there is currently a screen fade in progress
 ///

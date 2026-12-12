@@ -51,6 +51,84 @@ function draw_mm_healthbar_horizontal(_x, _y, _value, _colours, _alphas, _maxVal
 
 #endregion
 
+#region Input
+
+/// @func draw_gamepad_button(button, x, y, alpha)
+/// @desc Draws a button from a gamepad
+///
+/// @param {int}  button  The gamepad button to draw
+/// @param {number}  x  x-position to draw the prompt
+/// @param {number}  y  y-position to draw the prompt
+/// @param {number}  [alpha]  Transparency. Optional.
+function draw_gamepad_button(_button, _x, _y, _alpha = 1) {
+	if (_alpha <= 0)
+		return;
+	
+	var _buttonFrame = (_button >= array_length(global.inputButtonLookup))
+		? input_constant_to_value(_button, false)
+		: input_value_correction(_button);
+	
+	if (_buttonFrame == NOT_FOUND)
+		draw_sprite_ext(sprInputPromptBlank, 0, _x, _y, 1, 1, 0, c_white, _alpha);
+	else
+		draw_sprite_ext(global.inputPromptGraphics[options_data().buttonStyle], _buttonFrame, _x, _y, 1, 1, 0, c_white, _alpha);
+}
+
+/// @func draw_input_prompt(x, y, index, keyboard_mode, alpha)
+/// @desc Draws an input prompt
+///
+/// @param {number}  x  x-position to draw the prompt
+/// @param {number}  y  y-position to draw the prompt
+/// @param {int}  index  The input action to draw (see the InputActions enum)
+/// @param {bool}  [keyboard_mode]  Whether to draw a keyboard key (true) or a gamepad button (false)
+/// @param {number}  [alpha]  Transparency. Optional.
+function draw_input_prompt(_x, _y, _index, _keyboardMode = global.isUsingKeyboard, _alpha = 1) {
+	if (_alpha <= 0)
+		return;
+	
+	if (_keyboardMode) {
+		var _key = options_data().keys[_index];
+		draw_keyboard_key(_key, _x, _y, _alpha);
+	} else {
+		var _button = options_data().buttons[_index];
+		draw_gamepad_button(_button, _x, _y, _alpha);
+	}
+}
+
+/// @func draw_keyboard_key(key, x, y, alpha)
+/// @desc Draws a keyboard key
+///
+/// @param {int}  key  The keyboard key to draw
+/// @param {number}  x  x-position to draw the prompt
+/// @param {number}  y  y-position to draw the prompt
+/// @param {number}  [alpha]  Transparency. Optional.
+function draw_keyboard_key(_key, _x, _y, _alpha = 1) {
+	if (_alpha <= 0)
+		return;
+	
+	var _storeFont = draw_get_font(),
+		_alignH = draw_get_halign(),
+		_alignV = draw_get_valign();
+	
+	draw_set_font(global.font);
+	draw_reset_text_align();
+	draw_sprite_ext(sprInputPromptKey, 0, _x, _y, 1, 1, 0, c_white, _alpha);
+	
+	if (_key == vk_lshift || _key == vk_rshift) // Fixes a visual bug on GX builds
+		_key = vk_shift;
+	
+	var _specialKeyIndex = array_get_index(global.specialKeyLookup, _key);
+	if (_specialKeyIndex == NOT_FOUND)
+		draw_text_colour(_x, _y, chr(_key), $707070, $707070, $707070, $707070, _alpha);
+	else
+		draw_sprite_ext(sprInputPromptKeySpecial, _specialKeyIndex, _x, _y, 1, 1, 0, $707070, _alpha);
+	
+	draw_set_font(_storeFont);
+	draw_set_text_align(_alignH, _alignV);
+}
+
+#endregion
+
 #region Rectangles
 
 /// @func draw_rectangle_outline(x, y, width, height, colour, alpha)

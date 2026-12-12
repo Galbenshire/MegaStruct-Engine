@@ -36,28 +36,49 @@ if (!variable_global_exists("__gameInit")) {
 	global.randomDropTable = [ objHealthEnergyBig, objWeaponEnergyBig, objHealthEnergySmall, objWeaponEnergySmall, objBoltBig, objBoltSmall, noone ];
 	global.randomDropWeights = [ 20, 20, 25, 25, 25, 120, 480 ];
 	
+	// Input
+	global.isUsingKeyboard = true;
+	global.inputPromptGraphics = [sprInputPromptXbox, sprInputPromptPlaystation, sprInputPromptSwitch];
+	global.inputButtonLookup = [
+		gp_padu, gp_padd, gp_padl, gp_padr,
+		gp_start, gp_select,
+		gp_stickl, gp_stickr,
+		gp_shoulderl, gp_shoulderr,
+		gp_shoulderlb, gp_shoulderrb,
+		gp_face1, gp_face2, gp_face3, gp_face4
+	];
+	global.specialKeyLookup = [vk_right, vk_up, vk_left, vk_down, vk_space, vk_enter, vk_backspace, vk_control, vk_tab, vk_shift, vk_delete];
+	global.inputButtonConversionGX = [5, 2, 3, 4, 8, 11, 7, 10, 6, 9, 14, 15, 0, 1, 12, 13];
+	global.inputButtonConversionUbuntu = [12, 13, 14, 15, 9, 8, 10, 11, 4, 5, 6, 7, 0, 1, 2, 3];
+	
 	// ===== Global Variables =====
 	show_debug_message("Generating Global Variables...");
 	
 	// Global Player Stats
 	global.bolts = 0;
 	
-	// Likely to change a lot
-	global.gameTimeScale = new Fractional(1); /// @is {Fractional}
-	global.previousRoom = room; /// @is {room}
-	global.paused = false; /// @is {bool}
-	global.pauseMenuActive = false;
-	global.roomName = room_get_name(room); /// @is {string}
-	global.roomIsLevel = false; /// @is {bool}
-	global.section = noone; /// @is {objSection}
-	global.switchingSections = false; /// @is {bool}
+	// Timers
 	global.roomTimer = 0; /// @is {int} Timer that resets on room change
 	global.sessionTimer = 0; /// @is {int} Timer that resets on game restart
 	global.systemTimer = 0; /// @is {int} Timer that is always running until the game is turned off
 	global.hitStunTimer = 0; /// @is {int}
 	
-	// Unlikely to change that much, if at all
+	// Rooms
+	global.previousRoom = room; /// @is {room}
 	global.nextRoom = room; /// @is {room}
+	global.roomName = room_get_name(room); /// @is {string}
+	global.roomIsLevel = false; /// @is {bool}
+	
+	// Sections
+	global.section = noone; /// @is {objSection}
+	global.switchingSections = false; /// @is {bool}
+	
+	// Misc.
+	global.gameTimeScale = new Fractional(1); /// @is {Fractional}
+	global.paused = false; /// @is {bool}
+	global.pauseMenuActive = false;
+	
+	// Pretty much just constants
 	global.osInfo = os_get_info(); /// @is {ds_map}
 	global.player = new Player(0); /// @is {Player}
 	
