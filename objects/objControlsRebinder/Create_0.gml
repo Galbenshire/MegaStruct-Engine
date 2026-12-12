@@ -19,25 +19,17 @@ illegalKeys = [
     vk_anykey
 ];
 
-inputNames = array_create(InputActions.COUNT);
-inputNames[InputActions.LEFT] = "LEFT";
-inputNames[InputActions.RIGHT] = "RIGHT";
-inputNames[InputActions.UP] = "UP";
-inputNames[InputActions.DOWN] = "DOWN";
-inputNames[InputActions.JUMP] = "JUMP";
-inputNames[InputActions.SHOOT] = "SHOOT";
-inputNames[InputActions.SLIDE] = "SLIDE";
-inputNames[InputActions.WEAPON_SWITCH_LEFT] = "WEAPON SWITCH (LEFT)";
-inputNames[InputActions.WEAPON_SWITCH_RIGHT] = "WEAPON SWITCH (RIGHT)";
-inputNames[InputActions.PAUSE] = "PAUSE";
-
-inputIndex = 0;
-
-keysUsed = [];
-
 errorMessage = "";
 errorTimer = 0;
 
 controllerID = objSystem.input.reader.controller;
 
-play_sfx(sfxMenuSelect);
+panelWidth = 182;
+panelHeight = 72;
+
+delText = ":SKIP";
+delTextWidth = string_width(delText);
+
+inputRequestText = string("PRESS {0} FOR {1}", isBindingKeyboard ? "KEY" : "BUTTON", bindName);
+
+play_sfx(sfxPause);

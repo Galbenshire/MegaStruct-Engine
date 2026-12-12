@@ -33,6 +33,13 @@ function OptionsMenu() : UIFramework_Menu() constructor {
 function OptionsMenu_Submenu(_id, _header) : UIFramework_Submenu(_id) constructor {
 	header = _header;
 	
+	optionsStartAt = 1;
+	optionsMaxVisible = 6;
+	optionsMinScrollPoint = 2;
+	optionsMaxScrollPoint = 3;
+	
+	currentItemIndex = 0;
+	
 	/// @method on_focus_enter()
 	static on_focus_enter = function() {
 		if (id == "main" && !is_undefined(menu.previousSubmenu))
@@ -56,11 +63,29 @@ function OptionsMenu_Submenu(_id, _header) : UIFramework_Submenu(_id) constructo
 	
 	/// @method render(x, y)
     static render = function(_x, _y) {
-		draw_set_valign(fa_top);
+		var _relativeIndex = currentItemIndex - optionsStartAt;
+		if (_relativeIndex <= optionsMinScrollPoint) {
+			optionsStartAt = max(1, currentItemIndex - optionsMinScrollPoint);
+		} else if (_relativeIndex >= optionsMaxScrollPoint) {
+			optionsStartAt = min(currentItemIndex - optionsMaxScrollPoint, itemCount - optionsMaxVisible);
+			optionsStartAt = max(1, optionsStartAt);
+		}
 		
-		var i = 0; repeat(itemCount) {
-			items[i].render(_x, _y);
-			_y += 16 + 8 * (i == 0);
+		draw_set_valign(fa_top);
+		items[0].render(_x, _y);
+		_y += 24;
+		
+		var _visibleOptionCount = min(itemCount - 1, optionsMaxVisible);
+		var i = 0; repeat(_visibleOptionCount) {
+			var _optionIndex = optionsStartAt + i;
+			
+			if (i == 0 && _optionIndex > 1)
+				draw_sprite(sprInputPromptKeySpecial, 1, _x, _y - 8);
+			if (i == optionsMaxVisible - 1 && _optionIndex < itemCount - 1)
+				draw_sprite(sprInputPromptKeySpecial, 3, _x, _y + 16);
+			
+			items[_optionIndex].render(_x, _y);
+			_y += 16;
 			i++;
 		}
     };
@@ -83,6 +108,12 @@ function OptionsMenu_Item(_id, _label) : UIFramework_Item(_id) constructor {
     label = _label;
     value = "";
     
+    /// @method on_focus_enter()
+	/// @desc Called when this item gains focus
+    static on_focus_enter = function() {
+		submenu.currentItemIndex = array_get_index(submenu.items, self);
+    };
+    
     /// @method render(x, y)
 	/// @desc Renders this item
     static render = function(_x, _y) {
@@ -100,24 +131,38 @@ function OptionsMenu_Item(_id, _label) : UIFramework_Item(_id) constructor {
 }
 
 // Option that allows for control binding
-function OptionsMenu_Item_ControlBinding(_isKeyboard) : OptionsMenu_Item($"bindings_{_isKeyboard ? "keyboard" : "gamepad"}", $"BINDINGS ({_isKeyboard ? "KEYBOARD" : "GAMEPAD"})") constructor {
-	__isKeyboard = _isKeyboard;
+function OptionsMenu_Item_ControlBinding(_input, _isKeyboard, _id, _label) : OptionsMenu_Item(_id, _label) constructor {
+	isKeyboard = _isKeyboard;
+	inputType = _input;
 	
 	/// @method on_confirm()
 	static on_confirm = function() {
-        if (!__isKeyboard && !objSystem.input.reader.has_controller()) {
+        if (!isKeyboard && !objSystem.input.reader.has_controller()) {
             play_sfx(sfxError);
             return;
         }
         
-        var _gameView = game_view();
-        instance_create_depth(_gameView.center_x(), _gameView.center_y(), owner.depth - 1, objControlsRebinder, { isBindingKeyboard: __isKeyboard });
+        instance_create_depth(game_view().center_x(), game_view().center_y(), owner.depth - 1, objControlsRebinder, {
+			isBindingKeyboard: isKeyboard,
+			bindName: label,
+			inputBind: inputType
+        });
         owner.phase = 20;
+    };
+    
+    /// @method render(x, y)
+	/// @desc Renders this item
+    static render = function(_x, _y) {
+		draw_set_colour(is_focused() ? c_yellow : c_white);
+		draw_set_halign(fa_left);
+		draw_text(_x - 96, _y, label);
+		draw_input_prompt(_x + 88, _y, inputType, isKeyboard, owner.image_alpha);
     };
 }
 
 // Option that tweaks the game speed
 function OptionsMenu_Item_GameSpeed() : OptionsMenu_Item("gamespeed", "GAME SPEED") constructor {
+	/// @method on_x_dir(dir)
 	static on_x_dir = function(_dir) {
 		var _newSpeed = (options_data().gameSpeed == 1) ? 50/60 : 1;
         options_data().gameSpeed = _newSpeed;
@@ -131,8 +176,30 @@ function OptionsMenu_Item_GameSpeed() : OptionsMenu_Item("gamespeed", "GAME SPEE
     };
 }
 
+// Input Graphics
+function OptionsMenu_Item_InputGraphics() : OptionsMenu_Item("buttonstyle", "BUTTONS") constructor {
+	/// @method on_x_dir(dir)
+	static on_x_dir = function(_dir) {
+		var _newStyle = modf(options_data().buttonStyle + _dir, array_length(global.inputPromptGraphics));
+        options_data().buttonStyle = _newStyle;
+        self.refresh_value();
+        play_sfx(menu.moveSFX);
+	};
+	
+	/// @method refresh_value()
+    static refresh_value = function() {
+		switch (options_data().buttonStyle) {
+			case 0: value = "XBOX"; break;
+			case 1: value = "PLAYSTATION"; break;
+			case 2: value = "SWITCH"; break;
+			default: value = "???"; break;
+		}
+    };
+}
+
 // Screen size option
 function OptionsMenu_Item_ScreenSize() : OptionsMenu_Item("screensize", "SCREEN SIZE") constructor {
+	/// @method on_x_dir(dir)
 	static on_x_dir = function(_dir) {
 		with (options_data()) {
             var _prevSize = screenSize;
@@ -157,6 +224,7 @@ function OptionsMenu_Item_ScreenSize() : OptionsMenu_Item("screensize", "SCREEN 
 
 // Volume slider options
 function OptionsMenu_Item_Slider(_id, _label) : OptionsMenu_Item(_id, _label) constructor {
+	/// @method on_x_dir(dir)
 	static on_x_dir = function(_dir) {
 		var _prevVolume = options_data()[$ id];
 		
@@ -196,6 +264,7 @@ function OptionsMenu_Item_Toggle(_id, _label, _updateScreen = false, _toggleValu
 	toggleValues = _toggleValues;
 	updateScreen = _updateScreen;
 	
+	/// @method on_x_dir(dir)
 	static on_x_dir = function(__) {
 		var _optionsData = options_data();
 		
@@ -216,6 +285,7 @@ function OptionsMenu_Item_Toggle(_id, _label, _updateScreen = false, _toggleValu
 		}
 	};
 	
+	/// @method refresh_value()
 	static refresh_value = function() {
 		value = toggleValues[bool(options_data()[$ id])];
 	};

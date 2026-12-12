@@ -31,6 +31,7 @@ function OptionsData() constructor {
     // Controls
     keys = self.default_key_bindings(); /// @is {array<int>}
     buttons = self.default_button_bindings(); /// @is {array<gamepad_button>}
+    buttonStyle = 0;
     downJumpSlide = true;
     autoFire = false;
     chargeToggle = false;
@@ -183,6 +184,38 @@ function OptionsData() constructor {
     
     #region Functions - Controls
     
+    /// -- assign_input_button(input, key)
+	/// Assigns a gamepad button to the given input action
+	///
+	/// @param {int}  index  The input action being assigned (see the InputActions enum)
+	/// @param {gamepad_button}  key  The gamepad button to assign
+    static assign_input_button = function(_input, _button) {
+		var _anotherInput = array_get_index(buttons, _button);
+		if (_anotherInput != NOT_FOUND) {
+			buttons[_anotherInput] = buttons[_input];
+		} else {
+			var _buttonAlt = (_button >= array_length(global.inputButtonLookup))
+				? input_constant_to_value(_button)
+				: input_value_to_constant(_button);
+			_anotherInput = array_get_index(buttons, _buttonAlt);
+			if (_anotherInput != NOT_FOUND)
+				buttons[_anotherInput] = buttons[_input];
+		}
+		buttons[_input] = _button;
+    };
+    
+    /// -- assign_input_key(input, key)
+	/// Assigns a keyboard key to the given input action
+	///
+	/// @param {int}  index  The input action being assigned (see the InputActions enum)
+	/// @param {int}  key  The keyboard key to assign
+    static assign_input_key = function(_input, _key) {
+		var _anotherInput = array_get_index(keys, _key);
+		if (_anotherInput != NOT_FOUND)
+			keys[_anotherInput] = keys[_input];
+		keys[_input] = _key;
+    };
+    
     /// -- default_button_bindings()
 	/// Returns the default gamepad bindings for this game
 	///
@@ -262,6 +295,14 @@ function OptionsData() constructor {
 			show_debug_message("Invalid button bindings provided. Resetting to defaults...");
 			buttons = default_button_bindings();
 		}
+		
+		// Game Speed Validation
+		if (gameSpeed != 1 && gameSpeed != 50/60)
+			gameSpeed = 1;
+		
+		// Special Checks for the browser
+		if (is_browser())
+			screenSize = 3;
         
         show_debug_message("...Options Loaded successfully");
     };

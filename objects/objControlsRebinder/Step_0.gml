@@ -2,54 +2,43 @@ if (--errorTimer == 0)
     errorMessage = "";
 
 var _key = undefined,
-    _skip = keyboard_check_pressed(vk_delete);
+    _skip = keyboard_check_pressed(vk_delete),
+    _isDone = false;
 
 if (isBindingKeyboard) {
     if (keyboard_check_pressed(vk_anykey) && !_skip) {
         _key = keyboard_key;
         if (array_contains(illegalKeys, _key))
             errorMessage = "INVALID KEY";
-        else if (array_contains(keysUsed, _key))
-            errorMessage = "KEY ALREADY USED";
         
         if (errorMessage != "") {
-            errorTimer = 90;
+            errorTimer = 60;
             play_sfx(sfxError);
             exit;
         }
     }
 } else {
-    var _buttonCount = gamepad_button_count(controllerID);
-    for (var i = 0; i < _buttonCount; i++) {
+    var i = 0; repeat(gamepad_button_count(controllerID)) {
         if (gamepad_button_check_pressed(controllerID, i)) {
             _key = i;
             break;
         }
-    }
-    
-    if (array_contains(keysUsed, _key))
-        errorMessage = "BUTTON ALREADY USED";
-    
-    if (errorMessage != "") {
-        errorTimer = 90;
-        play_sfx(sfxError);
-        exit;
+        i++;
     }
 }
 
 if (_skip) {
     play_sfx(sfxMenuMove);
-    inputIndex++;
+    _isDone = true
 } else if (!is_undefined(_key)) {
     if (isBindingKeyboard)
-        options_data().keys[inputIndex] = _key;
+        options_data().assign_input_key(inputBind, _key);
     else
-        options_data().buttons[inputIndex] = _key;
+        options_data().assign_input_button(inputBind, _key);
     
     play_sfx(sfxMenuSelect);
-    array_push(keysUsed, _key);
-    inputIndex++;
+    _isDone = true;
 }
 
-if (inputIndex >= InputActions.COUNT)
+if (_isDone)
     instance_destroy();

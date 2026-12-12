@@ -1,4 +1,4 @@
-draw_sprite_tiled(sprOptionsBG, 0, 0, bgY);
+draw_sprite_tiled(bgOptionsMenu, 0, 0, bgY);
 guiTemplate.draw(x, y);
 
 draw_set_alpha(image_alpha);
@@ -10,3 +10,8 @@ menu.currentSubmenu.render(x + guiPositionBody[Vector2.x], y + guiPositionBody[V
 draw_reset_text_align();
 draw_reset_colour();
 draw_set_alpha(1);
+
+controlsText.draw(x + controlsPosition[Vector2.x], y + controlsPosition[Vector2.y]);
+
+if (fgAlpha > 0)
+	draw_rectangle_solid(x, y, GAME_WIDTH, GAME_HEIGHT, c_black, fgAlpha);
