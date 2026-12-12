@@ -1,3 +1,64 @@
+#region Approaching
+
+/// @func approach(start, end, amount)
+/// @desc Increases a starting value by the given amount, without overshooting the end value
+///
+/// @param {number}  start  The number we're starting at
+/// @param {number}  end  The number we wish to approach
+/// @param {number}  amount  How much to approach by
+///
+/// @returns {number}  The value of `start` after approaching
+function approach(_start, _end, _amount) {
+	return (_start < _end)
+		? min(_start + _amount, _end) 
+		: max(_start - _amount, _end);
+}
+
+/// @func approach_angle(start, end, amount)
+/// @desc Moves the start angle towards the end angle by the specified amount, without overshooting
+///
+/// @param {number}  start  The angle we're starting at
+/// @param {number}  end  The angle we wish to approach
+/// @param {number}  amount  How much to approach by
+///
+/// @returns {number}  The value of `start` after approaching
+function approach_angle(_start, _end, _amount) {
+	var _diff = angle_difference(_end, _start);
+	if (abs(_diff) < _amount)
+		return _end;
+	
+	return (_diff > 0)
+		? (_start + _amount) mod 360
+		: (_start - _amount + 360) mod 360;
+}
+
+// Based on code by DragoniteSpam
+/// @func approach_point(start_x, start_y, end_x, end_y, amount)
+/// @desc Returns a 2D vector approaching a given position, without overshooting
+///
+/// @param {number}  start_x  Starting x-position
+/// @param {number}  start_y  Starting y-position
+/// @param {number}  end_x  Target x-position
+/// @param {number}  end_y  Target y-position
+/// @param {number}  amount  How much to approach by
+///
+/// @returns {Vector2}  The result of approaching the target position
+function approach_point(_startX, _startY, _endX, _endY, _amount) {
+	var _fullDistance = point_distance(_startX, _startY, _endX, _endY);
+	if (_fullDistance <= 0)
+		return [_startX, _startY];
+	
+	var _thisDistance = max(_fullDistance - _amount, 0),
+		_f = _thisDistance / _fullDistance;
+	
+	var _result = array_create(Vector2.sizeof);
+	_result[Vector2.x] = lerp(_endX, _startX, _f);
+	_result[Vector2.y] = lerp(_endY, _startY, _f);
+	return _result;
+}
+
+#endregion
+
 #region Hexadecimal Strings
 
 /// @func dec_to_hex(dec, len)
@@ -309,23 +370,25 @@ function wrap_angle(_angle) {
 	return ((_angle + 36000) mod 360);
 }
 
+/// @func wrap_oscillate(value, min, max)
+/// @desc Oscillates an input value within a specified range. (i.e. goes back-and-forth)
+///
+/// @param {number}  value  The value to wrap.
+/// @param {number}  min  The minimum value to wrap within.
+/// @param {number}  max  The maximum value to wrap within.
+///
+/// @returns {number}  The wrapped value
+function wrap_oscillate(_val, _min, _max) {
+	var _range = _max - _min;
+	if (_range == 0)
+		return _min;
+	
+	return _min + abs(((_val + _range) mod (_range * 2)) - _range);
+}
+
 #endregion
 
 #region Other
-
-/// @func approach(start, end, amount)
-/// @desc Increases a starting value by the given amount, without overshooting the end value
-///
-/// @param {number}  start  The number we're starting at
-/// @param {number}  end  The number we wish to approach
-/// @param {number}  amount  How much to approach by
-///
-/// @returns {number}  The value of `start` after approaching
-function approach(_start, _end, _amount) {
-	return (_start < _end)
-		? min(_start + _amount, _end) 
-		: max(_start - _amount, _end);
-}
 
 /// @func distance_to_point_scope(x, y, scope)
 /// @desc Version of distance_to_point that can be called on a specific instance

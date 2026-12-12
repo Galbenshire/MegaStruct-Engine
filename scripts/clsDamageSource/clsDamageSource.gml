@@ -183,6 +183,7 @@ function DamageSource(_attackerHitbox, _subjectHitbox, _damage) constructor {
 		blockEnabled = bitmask_has_bit(subjectHitbox.hitmask, HitMask.BLOCK) && bitmask_has_bit(subject.hitmaskMaster, HitMask.BLOCK);
 			
 		var _canCollide = (damageEnabled || blockEnabled)
+			&& !entity_is_dead(subject)
 			&& !self.is_self_damage()
 			&& bitmask_has_bit(attacker.factionMask, subject.factionLayer)
 			&& !array_contains(attacker.hitIgnoreList, subject)
@@ -196,15 +197,14 @@ function DamageSource(_attackerHitbox, _subjectHitbox, _damage) constructor {
 		if (_canBlock) {
 			subject.onHandleBlock(self);
 			if (blockType != BlockType.NONE) {
-				subject.onBlocking(self);
 				attacker.onBlocked(self);
+				subject.onBlocking(self);
 				return;
 			}
 		}
 		
 		var _canDamage = damageEnabled
 			&& subject.hitTimer >= attackDelay
-			&& !entity_is_dead(subject)
 			&& (self.has_flag(DamageFlags.IGNORE_IFRAMES) || subject.iFrames == 0);
 		if (_canDamage) {
 			attacker.onAttack(self);

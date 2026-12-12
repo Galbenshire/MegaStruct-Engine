@@ -700,7 +700,7 @@ function test_move_y(_yspeed, _scope = self) {
 
 #region Velocities
 
-/// @func approach_point(target_x, target_y, speed, scope)
+/// @func set_velocity_towards_point(target_x, target_y, speed, scope)
 /// @desc Sets the velocity of the given entity to bring it towards the specified destination.
 ///		  The entity will not overshoot its destination, and returns if it reached said location yet.
 ///
@@ -710,7 +710,7 @@ function test_move_y(_yspeed, _scope = self) {
 /// @param {prtEntity}  [scope]  The instance to set the velocity of. Defaults to the calling instance.
 ///
 /// @return {bool}  If the destination has been reached (true) or not (false)
-function approach_point(_targetX, _targetY, _speed, _scope = self) {
+function set_velocity_towards_point(_targetX, _targetY, _speed, _scope = self) {
 	with (_scope) {
 		var _deltaX = _targetX - x,
 			_deltaY = _targetY - y;
@@ -735,14 +735,11 @@ function approach_point(_targetX, _targetY, _speed, _scope = self) {
 /// @param {number}  direction  The direction of the velocity
 /// @param {prtEntity}  [scope]  The instance to set the velocity of. Defaults to the calling instance.
 function set_velocity_vector(_speed, _direction, _scope = self) {
-	with (_scope) {
-		direction = _direction;
-		speed = _speed;
-		xspeed = hspeed;
-		yspeed = vspeed;
-		direction = 0;
-		speed = 0;
-	}
+	_scope.direction = _direction;
+	_scope.speed = _speed;
+	_scope.xspeed = _scope.hspeed;
+	_scope.yspeed = _scope.vspeed;
+	_scope.speed = 0;
 }
 
 #endregion

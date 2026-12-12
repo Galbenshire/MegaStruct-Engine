@@ -7,7 +7,10 @@
   ],
   "managed":true,
   "name":"objDamagePopup",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"prtEffect","path":"objects/prtEffect/prtEffect.yy",},"propertyId":{"name":"lifeDuration","path":"objects/prtEffect/prtEffect.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"40",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"prtEffect","path":"objects/prtEffect/prtEffect.yy",},"propertyId":{"name":"grav","path":"objects/prtEffect/prtEffect.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"0.1",},
+  ],
   "parent":{
     "name":"Effects",
     "path":"folders/Effects.yy",
