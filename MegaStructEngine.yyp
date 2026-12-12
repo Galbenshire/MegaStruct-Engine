@@ -153,6 +153,7 @@
   "resources":[
     {"id":{"name":"DebugKeys","path":"notes/DebugKeys/DebugKeys.yy",},},
     {"id":{"name":"DepthTable","path":"notes/DepthTable/DepthTable.yy",},},
+    {"id":{"name":"RichTextEffects","path":"notes/RichTextEffects/RichTextEffects.yy",},},
     {"id":{"name":"SignalList","path":"notes/SignalList/SignalList.yy",},},
     {"id":{"name":"ToDoList","path":"notes/ToDoList/ToDoList.yy",},},
     {"id":{"name":"VariableList_prtEntity","path":"notes/VariableList_prtEntity/VariableList_prtEntity.yy",},},
@@ -346,6 +347,7 @@
     {"id":{"name":"clsPlayer","path":"scripts/clsPlayer/clsPlayer.yy",},},
     {"id":{"name":"clsPlayerLockPool","path":"scripts/clsPlayerLockPool/clsPlayerLockPool.yy",},},
     {"id":{"name":"clsReticle","path":"scripts/clsReticle/clsReticle.yy",},},
+    {"id":{"name":"clsRichText","path":"scripts/clsRichText/clsRichText.yy",},},
     {"id":{"name":"clsSignalBus","path":"scripts/clsSignalBus/clsSignalBus.yy",},},
     {"id":{"name":"clsSpriteAtlas","path":"scripts/clsSpriteAtlas/clsSpriteAtlas.yy",},},
     {"id":{"name":"clsStateStacker","path":"scripts/clsStateStacker/clsStateStacker.yy",},},

@@ -1,3 +1,52 @@
+#region Hexadecimal Strings
+
+/// @func dec_to_hex(dec, len)
+/// @desc Returns a given value as a string of hexadecimal digits.
+///		  Hexadecimal strings can be padded to a minimum length.
+///		  Note: If the given value is negative, it will be converted using its two's complement form.
+///
+/// @param {int}  dec  integer
+/// @param {int}  [len]  minimum number of digits
+///
+/// @return {string}  hexadecimal digits
+///
+/// GMLscripts.com/license
+function dec_to_hex(_dec, _len = 1) {
+	var _hex = "";
+	
+	if (_dec < 0)
+		_len = max(_len, ceil(logn(16, 2 * abs(_dec))));
+	
+	while (_len-- || _dec) {
+        _hex = string_char_at("0123456789ABCDEF", (_dec & $F) + 1) + _hex;
+        _dec = _dec >> 4;
+    }
+ 
+    return _hex;
+}
+
+/// @func hex_to_dec(hex)
+/// @desc Returns an integer converted from an hexadecimal string.
+///
+/// @param {string}  hex  hexadecimal digits
+///
+/// @return {int}  positive integer
+///
+/// GMLscripts.com/license
+function hex_to_dec(_hex) {
+	var _dec = 0,
+		_pos = 1;
+	
+	repeat(string_length(_hex)) {
+		_dec = _dec << 4 | (string_pos(string_char_at(_hex, _pos), "0123456789ABCDEF") - 1);
+		_pos++;
+	}
+	
+	return _dec;
+}
+
+#endregion
+
 #region Leaps & Bounds
 
 /// @func calculate_arc_speed(start_x, start_y, end_x, end_y, yspeed, grav, limit)
